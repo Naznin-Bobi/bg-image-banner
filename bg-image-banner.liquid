@@ -1,0 +1,207 @@
+
+<style>
+  
+.id_{{ section.id }}{
+  padding:40px;
+  box-sizing: border-box;
+}
+  
+.id_{{ section.id }} > *{
+  box-sizing: border-box;
+}
+
+.id_{{ section.id }} .container{
+  max-width:1600px;
+  width:100%;
+  margin:0px auto;
+  background-color:#ffc4cb;
+  border-radius: 16px;
+   padding:60px;
+}
+
+.id_{{ section.id }} .cus-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:32px;
+}
+  
+.id_{{ section.id }} .cus-col{
+  max-width:calc(50% - 16px);
+  width:100%;
+} 
+
+.id_{{ section.id }} h2{
+  font-size:48px;
+  line-height:58px;
+  font-weight:500;
+  color: #303030;
+  margin:52px 0px 16px;
+  letter-spacing: -2.415px;
+}
+
+.id_{{ section.id }} .cus-list{
+  display:flex;
+  flex-wrap:wrap;
+}
+  
+.id_{{ section.id }} .cus-list-item{
+  max-width:100%;
+  width:100%;
+  padding:10px 0px;
+  border-top: 1px solid #000000FF;
+} 
+  
+.id_{{ section.id }} .cus-title{
+  display:block;
+  font-size:22px;
+  line-height:28px;
+  font-weight:500;
+  color: #303030;
+  margin:0px 0px 4px;
+} 
+.id_{{ section.id }} .cus-title p{
+  display:block;
+  font-size:22px;
+  line-height:28px;
+  font-weight:500;
+  color: #303030;
+  margin:0px 0px 0px;
+}  
+  
+.id_{{ section.id }} .text{
+  font-size:16px;
+  line-height:24px;
+  font-weight:400;
+  color: #303030;
+  margin:0px 0px 0px; 
+}
+
+.id_{{ section.id }} img,
+.id_{{ section.id }} svg{
+  display:block;
+  max-width:100%;
+  width:100%;
+  height: 800px;
+  object-fit: cover;
+  border: 1px solid #000000;
+  border-radius: 16px;
+  overflow: hidden;
+}  
+
+
+@media(max-width:767px){
+  
+.id_{{ section.id }}{
+  padding:40px 20px;
+}
+  
+.id_{{ section.id }} .container{
+   padding:40px 15px;
+}
+  
+.id_{{ section.id }} .cus-row{
+  gap:16px;
+  flex-direction: column-reverse;
+}
+.id_{{ section.id }} .cus-col{
+  max-width:100%;
+}
+
+.id_{{ section.id }} img,
+.id_{{ section.id }} svg{
+  height:282px;
+}   
+
+.id_{{ section.id }} h2{
+  font-size:30px;
+  line-height:36px;
+  text-align: center;
+  margin:40px 0px 36px;
+}
+
+.id_{{ section.id }} .cus-title{
+  font-size:19px;
+  line-height:24px;
+} 
+  
+.id_{{ section.id }} .cus-title p{
+  font-size:19px;
+  line-height:24px;
+}   
+  
+}
+
+  
+</style>
+
+
+
+<section class="id_{{ section.id }}">
+   <div class="container">
+        <div class="cus-row">
+            <div class="cus-col">
+               <h2>{{ section.settings.title }}</h2>
+                <div class="cus-list">
+                   {% for block in section.blocks %}
+                      <div class="cus-list-item">
+                         <div class="cus-title">{{ block.settings.title }}</div>
+                          <p class="text">{{ block.settings.text }}</p>
+                      </div>
+                   {% endfor %}
+                </div>
+            </div>
+            <div class="cus-col">
+               {% if section.settings.img != blank %}
+                 <img src="{{ section.settings.img | image_url }}" alt="{{ section.settings.img.alt }}" width="100%" height="auto">
+               {% else %}
+                  {{ "image" | placeholder_svg_tag: "placeholder-svg placeholder" }}
+                {% endif %}
+            </div>
+        </div>
+   </div>
+</section>
+
+
+{% schema %}
+  {
+    "name": "BG Image Banner",
+    "settings": [
+      {
+        "type": "image_picker",
+        "label": "Select Image",
+        "id": "img"
+      },
+      {
+        "type": "text",
+        "label": "Title",
+        "id": "title",
+        "default":"What makes Revi Pro+ different?"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "list",
+        "name": "List",
+        "settings": [
+          {
+            "type": "richtext",
+            "label": "Title",
+            "id": "title",
+            "default":"<p>cutting-edge tech</p>"
+          },
+          {
+            "type": "textarea",
+            "label": "Text",
+            "id": "text",
+            "default":"Advanced beauty technology that delivers professional-grade results at home."
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "BG Image Banner"
+      }
+    ]
+  }
+{% endschema %}
